@@ -1,4 +1,7 @@
-import express, { Router } from 'express'
+import express from 'express';
+//Generating random ID
+import { v4 as uuidV4} from 'uuid';
+
 
 const router = express.Router();
 
@@ -10,7 +13,7 @@ const products = [
             'OS': 'Android 10',
             'battery': '5000mAH',
             'camera':'13M Triple Camera',
-            'id':1
+            'id':uuidV4()
         },
         {
             "name":"Samsung Galaxy A14",
@@ -18,7 +21,7 @@ const products = [
             "OS":"Android 13",
             "battery":"5000mAH",
             "camera":"50MP Triple Camera",
-            'id':2
+            'id':uuidV4()
         },
         {
             "name":"Tecno Spark 10",
@@ -26,7 +29,7 @@ const products = [
             "OS":"Android 13",
             "battery":"5000mAH",
             "camera":"50MP Dual Camera",
-            'id':3
+            'id':uuidV4()
         }
     ]
 
@@ -45,9 +48,8 @@ router.post('/products',(req,res)=>{
         RAM: RAM,
         OS: OS,
         battery: battery,
-        camera: camera
-
-
+        camera: camera,
+        id: uuidV4()
     })
 
     res.json(products)
@@ -59,7 +61,7 @@ router.get('/products/:id',(req,res)=>{
     const productId = req.params.id
 
     const product = products.find((product)=>{
-        return product.id === Number(productId)
+        return product.id === productId
     })
         
 
