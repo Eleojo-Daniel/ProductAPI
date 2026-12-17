@@ -5,7 +5,7 @@ import { v4 as uuidV4} from 'uuid';
 
 const router = express.Router();
 
-const products = [
+let products = [
 
         {
             'name':'Infinix HOT 6',
@@ -67,6 +67,16 @@ router.get('/products/:id',(req,res)=>{
 
     res.json(product)
 
+})
+
+//Deleting a product
+
+router.delete('/products/:id', (req,res)=>{
+    const productId = req.params.id
+    products =products.filter((product)=>{
+        return product.id !== productId
+    })
+    res.json(products)
 })
 
 export default router
