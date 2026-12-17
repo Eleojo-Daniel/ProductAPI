@@ -1,11 +1,11 @@
 import express from 'express'
-import bodyParser from 'body-parser'
+//import bodyParser from 'body-parser'
 import  productRouter from './routes/products.js'
 
 //creating server
 const app = express()
 
-app.use(bodyParser.json())
+app.use(express.json())
 
 //api/products 
 

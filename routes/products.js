@@ -2,8 +2,10 @@ import express from 'express';
 //Generating random ID
 import { v4 as uuidV4} from 'uuid';
 
-
 const router = express.Router();
+
+// Middleware
+//router.use(express.json());
 
 let products = [
 
@@ -78,5 +80,30 @@ router.delete('/products/:id', (req,res)=>{
     })
     res.json(products)
 })
+
+//Updating a product
+
+router.put('/products/:id', (req,res)=>{
+    const productId = req.params.id
+
+    const {name, RAM, OS, battery, camera} = req.body
+
+    products =products.map((product)=>{
+        if (product.id === productId){
+            return {
+                name,
+                RAM,
+                OS,
+                battery,
+                camera,
+                id:product.id
+
+            }
+        }
+        return product
+    })
+    res.json(products)
+})
+
 
 export default router
